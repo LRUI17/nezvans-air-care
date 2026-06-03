@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEZVANS — Air Care, Reimagined by Nature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Work+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --soil: #1A2E1C;
+  --moss: #2D4F2F;
+  --fern: #4A7C4F;
+  --mist: #EDF1E8;
+  --water: #93C4B8;
+  --deep-water: #5A9E93;
+  --stone: #C8C3B4;
+  --warm-stone: #B8AFA0;
+  --amber: #C4944A;
+  --dark-amber: #A07838;
+  --night: #0E1C12;
+  --bark: #4A3C31;
+  --cream: #F7F5F0;
+  --white: #FAFAF8;
+  --air: rgba(147, 196, 184, 0.15);
+  --shadow-sm: 0 1px 3px rgba(14,28,18,0.06);
+  --shadow-md: 0 4px 20px rgba(14,28,18,0.08);
+  --shadow-lg: 0 12px 40px rgba(14,28,18,0.12);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --transition: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; font-size:16px; }
+body {
+  font-family:'Work Sans', -apple-system, sans-serif;
+  color:var(--soil);
+  background:var(--cream);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ── Typography ───────────────────── */
+.display { font-family:'Playfair Display', Georgia, serif; }
+.mono { font-family:'DM Mono', monospace; }
+
+h1 { font:900 clamp(3.2rem, 7vw, 6.5rem)/1.05 'Playfair Display', serif; letter-spacing:-0.02em; }
+h2 { font:600 clamp(2.2rem, 4vw, 3.8rem)/1.15 'Playfair Display', serif; letter-spacing:-0.01em; }
+h3 { font:600 1.4rem/1.3 'Playfair Display', serif; }
+.eyebrow {
+  font:500 0.75rem/1 'Work Sans', sans-serif;
+  text-transform:uppercase;
+  letter-spacing:0.16em;
+  color:var(--fern);
+}
+
+/* ── Navigation ───────────────────── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:1.25rem 2.5rem;
+  display:flex; align-items:center; justify-content:space-between;
+  transition:background 0.4s, box-shadow 0.4s;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  background:rgba(237,241,232,0.6);
+}
+nav.scrolled { background:rgba(237,241,232,0.92); box-shadow:var(--shadow-sm); }
+.nav-brand {
+  font:700 1.35rem/1 'Playfair Display', serif;
+  letter-spacing:0.04em;
+  color:var(--night);
+  text-decoration:none;
+}
+.nav-links { display:flex; gap:2.5rem; list-style:none; }
+.nav-links a {
+  font:400 0.85rem/1 'Work Sans', sans-serif;
+  color:var(--soil);
+  text-decoration:none;
+  letter-spacing:0.03em;
+  transition:color 0.3s;
+  position:relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px;
+  background:var(--fern); transition:width var(--transition);
+}
+.nav-links a:hover::after { width:100%; }
+.nav-cta {
+  font:500 0.8rem/1 'Work Sans', sans-serif;
+  padding:0.6rem 1.4rem;
+  border:1px solid var(--fern);
+  border-radius:100px;
+  color:var(--fern);
+  text-decoration:none;
+  letter-spacing:0.04em;
+  transition:all 0.3s;
+}
+.nav-cta:hover { background:var(--fern); color:var(--cream); }
+
+/* ── Hero ─────────────────────────── */
+.hero {
+  position:relative;
+  min-height:100vh;
+  display:flex; align-items:center;
+  padding:6rem 2.5rem 4rem;
+  overflow:hidden;
+  background:linear-gradient(175deg, #E8EDE4 0%, #D4DFD2 30%, #C5D5C8 60%, #B8CDC0 100%);
+}
+#heroCanvas {
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  pointer-events:none; z-index:1;
+}
+.hero-content { position:relative; z-index:2; max-width:880px; }
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:0.6rem;
+  font:500 0.8rem/1 'Work Sans', sans-serif;
+  text-transform:uppercase; letter-spacing:0.18em;
+  color:var(--moss);
+  margin-bottom:1.5rem;
+}
+.hero-eyebrow::before {
+  content:''; width:32px; height:1px; background:var(--fern);
+}
+.hero h1 { margin-bottom:1.5rem; color:var(--night); }
+.hero h1 em { font-style:italic; color:var(--moss); }
+.hero-subtitle {
+  font:300 clamp(1rem, 2vw, 1.25rem)/1.6 'Work Sans', sans-serif;
+  color:var(--bark);
+  max-width:540px;
+  margin-bottom:2.5rem;
+}
+.hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+.btn-primary {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  font:500 0.9rem/1 'Work Sans', sans-serif;
+  padding:0.85rem 2rem;
+  background:var(--moss);
+  color:var(--cream);
+  border:none; border-radius:100px;
+  text-decoration:none;
+  letter-spacing:0.03em;
+  transition:all 0.3s;
+  cursor:pointer;
+}
+.btn-primary:hover { background:var(--soil); transform:translateY(-1px); box-shadow:var(--shadow-md); }
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  font:500 0.9rem/1 'Work Sans', sans-serif;
+  padding:0.85rem 2rem;
+  background:transparent;
+  color:var(--moss);
+  border:1px solid var(--moss);
+  border-radius:100px;
+  text-decoration:none;
+  letter-spacing:0.03em;
+  transition:all 0.3s;
+}
+.btn-ghost:hover { background:rgba(45,79,47,0.06); }
+
+/* Hero floating stats */
+.hero-stats {
+  position:absolute; right:2.5rem; bottom:4rem; z-index:2;
+  display:flex; flex-direction:column; gap:1.5rem;
+}
+.hero-stat {
+  text-align:right;
+  padding:1rem 1.5rem;
+  background:rgba(255,255,255,0.5);
+  backdrop-filter:blur(8px);
+  border-radius:var(--radius-sm);
+  border:1px solid rgba(255,255,255,0.6);
+}
+.hero-stat .value { font:600 1.6rem/1 'Playfair Display', serif; color:var(--moss); }
+.hero-stat .label { font:400 0.7rem/1 'Work Sans', sans-serif; color:var(--bark); margin-top:0.3rem; text-transform:uppercase; letter-spacing:0.08em; }
+
+/* ── Section Shared ────────────────── */
+section { padding:6rem 2.5rem; position:relative; }
+.section-header { text-align:center; max-width:720px; margin:0 auto 5rem; }
+.section-header .eyebrow { margin-bottom:1rem; display:block; }
+.section-header h2 { margin-bottom:1.25rem; }
+.section-header p {
+  font:300 1.05rem/1.7 'Work Sans', sans-serif;
+  color:var(--bark);
+}
+
+/* ── Technology Section ────────────── */
+.tech-section { background:var(--white); }
+.tech-viz {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:4rem; align-items:center;
+  max-width:1100px; margin:0 auto;
+}
+.tech-diagram {
+  position:relative;
+  aspect-ratio:1;
+  background:radial-gradient(ellipse at center, rgba(74,124,79,0.06) 0%, transparent 70%);
+  border-radius:var(--radius-lg);
+  display:flex; align-items:center; justify-content:center;
+}
+.tech-ring {
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(74,124,79,0.15);
+  animation:pulse-ring 4s ease-in-out infinite;
+}
+.tech-ring:nth-child(1) { width:60%; height:60%; animation-delay:0s; }
+.tech-ring:nth-child(2) { width:75%; height:75%; animation-delay:0.5s; }
+.tech-ring:nth-child(3) { width:90%; height:90%; animation-delay:1s; }
+@keyframes pulse-ring {
+  0%,100% { transform:scale(1); opacity:0.4; }
+  50% { transform:scale(1.05); opacity:0.8; }
+}
+.tech-center {
+  position:relative; z-index:2;
+  font:600 1rem/1 'DM Mono', monospace;
+  color:var(--moss);
+  text-align:center;
+}
+.tech-center .oh { font-size:2.8rem; display:block; margin-bottom:0.25rem; }
+.tech-text h3 { margin-bottom:1rem; color:var(--soil); }
+.tech-text p { color:var(--bark); margin-bottom:1rem; font-size:0.95rem; }
+.tech-steps { display:flex; flex-direction:column; gap:0.75rem; margin-top:1.5rem; }
+.tech-step {
+  display:flex; align-items:flex-start; gap:0.75rem;
+  padding:0.75rem 1rem;
+  background:rgba(74,124,79,0.04);
+  border-radius:var(--radius-sm);
+  border-left:2px solid var(--fern);
+}
+.tech-step .step-num { font:600 0.8rem 'DM Mono', monospace; color:var(--fern); min-width:1.5rem; }
+.tech-step .step-text { font-size:0.9rem; color:var(--soil); }
+.tech-step .step-text strong { color:var(--moss); }
+
+/* ── Products Section ──────────────── */
+.products-section { background:var(--cream); }
+.products-grid {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:1.5rem;
+  max-width:1300px; margin:0 auto;
+}
+.product-card {
+  position:relative;
+  background:var(--white);
+  border-radius:var(--radius-md);
+  padding:2rem;
+  border:1px solid rgba(0,0,0,0.04);
+  transition:all var(--transition);
+  overflow:hidden;
+  cursor:default;
+}
+.product-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.product-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:4px;
+  background:linear-gradient(90deg, var(--fern), var(--water));
+  opacity:0; transition:opacity 0.3s;
+}
+.product-card:hover::before { opacity:1; }
+.product-icon {
+  width:52px; height:52px;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:1.25rem;
+  font-size:1.5rem;
+}
+.product-card .scene-tag {
+  font:500 0.65rem/1 'Work Sans', sans-serif;
+  text-transform:uppercase; letter-spacing:0.12em;
+  color:var(--fern);
+  margin-bottom:0.5rem;
+}
+.product-card h3 { margin-bottom:0.5rem; }
+.product-card .specs {
+  display:flex; flex-wrap:wrap; gap:0.5rem;
+  margin-top:1rem;
+}
+.product-card .spec {
+  font:400 0.7rem/1 'DM Mono', monospace;
+  padding:0.35rem 0.7rem;
+  background:rgba(74,124,79,0.06);
+  border-radius:100px;
+  color:var(--moss);
+}
+.product-card .price {
+  font:600 1.2rem/1 'Playfair Display', serif;
+  color:var(--amber);
+  margin-top:1.25rem;
+}
+
+/* Product icon backgrounds */
+.pi-drive { background:linear-gradient(135deg, #E8EDE4, #D4DFD2); }
+.pi-desk { background:linear-gradient(135deg, #E3E8E8, #D0DCD8); }
+.pi-sleep { background:linear-gradient(135deg, #EDE8E2, #DDD4C8); }
+.pi-ward { background:linear-gradient(135deg, #E8E8EC, #D2D2DC); }
+.pi-pet { background:linear-gradient(135deg, #EDE8E4, #DCD4C8); }
+
+/* ── Why Air Care ───────────────────── */
+.why-section {
+  background:linear-gradient(180deg, var(--white) 0%, #E2E9E3 100%);
+}
+.why-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:4rem; max-width:1100px; margin:0 auto; align-items:center;
+}
+.why-visual {
+  position:relative;
+  aspect-ratio:4/5;
+  background:linear-gradient(155deg, rgba(74,124,79,0.08) 0%, rgba(147,196,184,0.12) 100%);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.why-spheres {
+  position:relative; width:240px; height:240px;
+}
+.why-sphere {
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(74,124,79,0.2);
+  animation:float-sphere 6s ease-in-out infinite;
+}
+.why-sphere:nth-child(1) {
+  width:100%; height:100%; top:0; left:0;
+  background:radial-gradient(circle at 40% 40%, rgba(147,196,184,0.3), transparent);
+}
+.why-sphere:nth-child(2) {
+  width:65%; height:65%; top:17.5%; left:17.5%;
+  animation-delay:-2s;
+  background:radial-gradient(circle at 60% 30%, rgba(74,124,79,0.2), transparent);
+}
+.why-sphere:nth-child(3) {
+  width:35%; height:35%; top:32.5%; left:32.5%;
+  animation-delay:-4s;
+  background:var(--amber); opacity:0.15;
+}
+@keyframes float-sphere {
+  0%,100% { transform:translateY(0) scale(1); }
+  50% { transform:translateY(-12px) scale(1.03); }
+}
+.why-text-content h3 { margin-bottom:1rem; color:var(--soil); }
+.why-text-content p { color:var(--bark); font-size:0.95rem; margin-bottom:1rem; }
+.why-points { display:flex; flex-direction:column; gap:0.75rem; margin-top:1.5rem; }
+.why-point {
+  display:flex; align-items:center; gap:0.75rem;
+  font-size:0.9rem; color:var(--soil);
+}
+.why-point::before {
+  content:''; width:8px; height:8px; border-radius:50%;
+  background:var(--fern); flex-shrink:0;
+}
+
+/* ── Comparison ────────────────────── */
+.compare-section { background:var(--white); }
+.compare-table {
+  max-width:900px; margin:0 auto;
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  border:1px solid rgba(0,0,0,0.05);
+}
+.compare-row {
+  display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr;
+  font-size:0.85rem;
+}
+.compare-row.header {
+  background:var(--moss);
+  color:var(--cream);
+  font:500 0.75rem/1 'Work Sans', sans-serif;
+  text-transform:uppercase; letter-spacing:0.08em;
+}
+.compare-row > * { padding:1rem 1.5rem; display:flex; align-items:center; }
+.compare-row:not(.header) { border-top:1px solid rgba(0,0,0,0.04); }
+.compare-row:not(.header):hover { background:rgba(74,124,79,0.03); }
+.compare-row .highlight { color:var(--fern); font-weight:600; }
+.compare-check { color:var(--fern); font-weight:600; }
+.compare-cross { color:#C4B8A8; }
+
+/* ── App Section ───────────────────── */
+.app-section {
+  background:linear-gradient(180deg, #E2E9E3 0%, var(--cream) 100%);
+}
+.app-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:4rem; max-width:1100px; margin:0 auto; align-items:center;
+}
+.app-phone {
+  position:relative;
+  width:280px; height:560px;
+  margin:0 auto;
+  background:var(--night);
+  border-radius:36px;
+  padding:12px;
+  box-shadow:0 20px 60px rgba(14,28,18,0.2);
+}
+.app-screen {
+  width:100%; height:100%;
+  background:linear-gradient(180deg, #1A2E1C 0%, #0E1C12 100%);
+  border-radius:26px;
+  padding:2rem 1.5rem;
+  display:flex; flex-direction:column;
+  align-items:center;
+  color:var(--mist);
+}
+.app-logo { font:600 0.9rem 'Playfair Display', serif; letter-spacing:0.06em; margin-bottom:2rem; }
+.app-score-circle {
+  width:120px; height:120px;
+  border-radius:50%;
+  border:3px solid var(--fern);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  margin-bottom:2rem;
+  position:relative;
+}
+.app-score-circle::before {
+  content:''; position:absolute; inset:-8px; border-radius:50%;
+  border:1px solid rgba(74,124,79,0.3);
+  animation:pulse-ring 3s ease-in-out infinite;
+}
+.app-score { font:700 2.2rem/1 'Playfair Display', serif; color:var(--water); }
+.app-score-label { font:400 0.6rem/1 'Work Sans', sans-serif; text-transform:uppercase; letter-spacing:0.1em; margin-top:0.3rem; opacity:0.7; }
+.app-scenes {
+  width:100%; display:flex; flex-direction:column; gap:0.5rem;
+}
+.app-scene {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0.6rem 0.8rem;
+  background:rgba(255,255,255,0.04);
+  border-radius:10px;
+  font-size:0.7rem;
+}
+.app-scene .scene-name { opacity:0.8; }
+.app-scene .scene-value { color:var(--water); font-family:'DM Mono', monospace; }
+.app-text-content h3 { margin-bottom:1rem; color:var(--soil); }
+.app-text-content p { color:var(--bark); font-size:0.95rem; margin-bottom:1rem; }
+.app-features { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-top:1.5rem; }
+.app-feature {
+  padding:0.75rem;
+  background:rgba(74,124,79,0.04);
+  border-radius:var(--radius-sm);
+  font-size:0.85rem;
+  display:flex; align-items:center; gap:0.5rem;
+}
+.app-feature .feat-dot {
+  width:6px; height:6px; border-radius:50%; background:var(--fern); flex-shrink:0;
+}
+
+/* ── CTA Section ───────────────────── */
+.cta-section {
+  text-align:center;
+  padding:8rem 2.5rem;
+  background:var(--night);
+  color:var(--mist);
+  position:relative;
+  overflow:hidden;
+}
+.cta-section::before {
+  content:'';
+  position:absolute; top:-50%; left:-50%; width:200%; height:200%;
+  background:radial-gradient(ellipse at 30% 60%, rgba(74,124,79,0.15) 0%, transparent 60%),
+             radial-gradient(ellipse at 70% 40%, rgba(147,196,184,0.08) 0%, transparent 50%);
+}
+.cta-content { position:relative; z-index:2; max-width:600px; margin:0 auto; }
+.cta-content h2 { color:var(--cream); margin-bottom:1rem; }
+.cta-content p { color:rgba(237,241,232,0.7); margin-bottom:2rem; font-size:1rem; }
+.cta-content .btn-primary { background:var(--fern); font-size:1rem; padding:1rem 2.5rem; }
+.cta-content .btn-primary:hover { background:var(--moss); }
+
+/* ── Footer ────────────────────────── */
+footer {
+  padding:3rem 2.5rem;
+  background:var(--night);
+  color:rgba(237,241,232,0.5);
+  font-size:0.8rem;
+  display:flex; justify-content:space-between;
+  align-items:center;
+  border-top:1px solid rgba(237,241,232,0.06);
+}
+.footer-brand { font:600 1rem 'Playfair Display', serif; color:rgba(237,241,232,0.7); }
+.footer-links { display:flex; gap:2rem; }
+.footer-links a { color:rgba(237,241,232,0.5); text-decoration:none; transition:color 0.3s; }
+.footer-links a:hover { color:var(--water); }
+
+/* ── Scroll Animations ─────────────── */
+.reveal {
+  opacity:0; transform:translateY(40px);
+  transition:opacity 0.8s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── Responsive ────────────────────── */
+@media (max-width: 900px) {
+  .nav-links { display:none; }
+  .tech-viz, .why-grid, .app-grid { grid-template-columns:1fr; gap:2rem; }
+  .hero-stats { display:none; }
+  .compare-row { grid-template-columns:1.5fr 1fr 1fr 1fr; font-size:0.7rem; }
+  .compare-row > * { padding:0.6rem 0.75rem; }
+  .products-grid { grid-template-columns:1fr; }
+}
+
+@media (max-width: 600px) {
+  section { padding:3.5rem 1.25rem; }
+  .hero { padding:5rem 1.25rem 3rem; }
+  nav { padding:1rem 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── Navigation ─────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-brand">NEZVANS</a>
+  <ul class="nav-links">
+    <li><a href="#technology">Technology</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Philosophy</a></li>
+    <li><a href="#app">App</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Pre-order</a>
+</nav>
+
+<!-- ─── Hero ───────────────────────────── -->
+<section class="hero" id="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-content reveal">
+    <div class="hero-eyebrow">Air Care, Reimagined by Nature</div>
+    <h1>Every breath <em>deserves</em><br>the forest standard</h1>
+    <p class="hero-subtitle">
+      NEZVANS harnesses the same hydroxyl radicals found in forest air —
+      breaking down pollutants at the molecular level, leaving nothing but water and CO₂ behind.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        Explore Products
+      </a>
+      <a href="#technology" class="btn-ghost">How It Works</a>
+    </div>
+  </div>
+  <div class="hero-stats reveal">
+    <div class="hero-stat"><div class="value">·OH</div><div class="label">Hydroxyl Technology</div></div>
+    <div class="hero-stat"><div class="value">0</div><div class="label">Filter Replacements</div></div>
+    <div class="hero-stat"><div class="value">5</div><div class="label">Living Spaces Covered</div></div>
+  </div>
+</section>
+
+<!-- ─── Technology ──────────────────────── -->
+<section class="tech-section" id="technology">
+  <div class="section-header reveal">
+    <span class="eyebrow">The Science</span>
+    <h2>Nature already solved it.<br>We just made it portable.</h2>
+    <p>Forests clean air using hydroxyl radicals (·OH) — nature's most powerful oxidizing agent. NEZVANS replicates this process inside every device.</p>
+  </div>
+  <div class="tech-viz">
+    <div class="tech-diagram reveal">
+      <div class="tech-ring"></div>
+      <div class="tech-ring"></div>
+      <div class="tech-ring"></div>
+      <div class="tech-center">
+        <span class="oh">·OH</span>
+        Hydroxyl Radical
+      </div>
+    </div>
+    <div class="tech-text reveal">
+      <h3>Three stages. Zero waste.</h3>
+      <p>Unlike HEPA filters that trap pollutants (and eventually become pollution themselves), NEZVANS destroys contaminants at the molecular level.</p>
+      <div class="tech-steps">
+        <div class="tech-step">
+          <span class="step-num">01</span>
+          <span class="step-text"><strong>Aggregate</strong> — Negative ions cluster airborne particles, accelerating natural sedimentation.</span>
+        </div>
+        <div class="tech-step">
+          <span class="step-num">02</span>
+          <span class="step-text"><strong>Decompose</strong> — UV-activated nano-catalyst generates ·OH radicals that break chemical bonds in VOCs, bacteria, and odors.</span>
+        </div>
+        <div class="tech-step">
+          <span class="step-num">03</span>
+          <span class="step-text"><strong>Purify</strong> — The only byproducts: H₂O and CO₂. Nothing toxic. Nothing to replace. Nothing wasted.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Products ────────────────────────── -->
+<section class="products-section" id="products">
+  <div class="section-header reveal">
+    <span class="eyebrow">The Family</span>
+    <h2>One technology.<br>Every space you breathe.</h2>
+    <p>From your car to your closet — NEZVANS covers the spaces traditional purifiers ignore.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-icon pi-drive">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D4F2F" stroke-width="1.5"><rect x="3" y="11" width="18" height="9" rx="2"/><circle cx="6.5" cy="20" r="1.5" fill="#2D4F2F"/><circle cx="17.5" cy="20" r="1.5" fill="#2D4F2F"/></svg>
+      </div>
+      <div class="scene-tag">Vehicle</div>
+      <h3>NEZVANS Drive</h3>
+      <p>The cup-holder companion that turns your car into a mobile forest sanctuary.</p>
+      <div class="specs">
+        <span class="spec">3-5m³</span>
+        <span class="spec">&lt;25dB</span>
+        <span class="spec">12V/USB</span>
+        <span class="spec">Auto On/Off</span>
+      </div>
+      <div class="price">From $79</div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-icon pi-desk">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D4F2F" stroke-width="1.5"><rect x="2" y="4" width="20" height="12" rx="1"/><line x1="2" y1="18" x2="22" y2="18"/></svg>
+      </div>
+      <div class="scene-tag">Workspace</div>
+      <h3>NEZVANS Desk</h3>
+      <p>Smaller than your phone. Quiet enough to forget it exists. Guarding your personal breathing zone.</p>
+      <div class="specs">
+        <span class="spec">1-2m³</span>
+        <span class="spec">&lt;18dB</span>
+        <span class="spec">USB-C</span>
+        <span class="spec">Clip-on</span>
+      </div>
+      <div class="price">From $59</div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-icon pi-sleep">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D4F2F" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </div>
+      <div class="scene-tag">Bedroom</div>
+      <h3>NEZVANS Sleep</h3>
+      <p>Disguised as a bedside lamp. Working as your night-long air guardian, with warm ambient glow.</p>
+      <div class="specs">
+        <span class="spec">10-20m³</span>
+        <span class="spec">&lt;20dB</span>
+        <span class="spec">Night Light</span>
+        <span class="spec">CO₂ Monitor</span>
+      </div>
+      <div class="price">From $69</div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-icon pi-ward">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D4F2F" stroke-width="1.5"><rect x="4" y="2" width="16" height="20" rx="1"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+      </div>
+      <div class="scene-tag">Wardrobe</div>
+      <h3>NEZVANS Ward</h3>
+      <p>Invisible. Battery-powered. Silently preventing mold and must — so your clothes breathe fresh.</p>
+      <div class="specs">
+        <span class="spec">1-3m³</span>
+        <span class="spec">30d Battery</span>
+        <span class="spec">Magnetic</span>
+        <span class="spec">0dB</span>
+      </div>
+      <div class="price">From $39</div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-icon pi-pet">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D4F2F" stroke-width="1.5"><circle cx="12" cy="10" r="7"/><circle cx="9" cy="9" r="1" fill="#2D4F2F"/><circle cx="15" cy="9" r="1" fill="#2D4F2F"/><path d="M5 15c1.5 3 5 4 7 4s5.5-1 7-4"/></svg>
+      </div>
+      <div class="scene-tag">Pet Area</div>
+      <h3>NEZVANS Pet</h3>
+      <p>Engineered safe for curious tongues. Tough on dander, ammonia, and the evidence of furry family members.</p>
+      <div class="specs">
+        <span class="spec">5-15m³</span>
+        <span class="spec">&lt;22dB</span>
+        <span class="spec">Washable</span>
+        <span class="spec">Anti-tip</span>
+      </div>
+      <div class="price">From $59</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Why Air Care ────────────────────── -->
+<section class="why-section" id="why">
+  <div class="section-header reveal">
+    <span class="eyebrow">Philosophy</span>
+    <h2>A purifier is a machine.<br>Air care is a way of living.</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-visual reveal">
+      <div class="why-spheres">
+        <div class="why-sphere"></div>
+        <div class="why-sphere"></div>
+        <div class="why-sphere"></div>
+      </div>
+    </div>
+    <div class="why-text-content reveal">
+      <h3>Stop buying filters. Start caring for air.</h3>
+      <p>Traditional purifiers lock you into a cycle: buy the machine, replace the filter, repeat. Every 3 months, another $30-80. Every replacement, another piece of waste in a landfill.</p>
+      <p>NEZVANS breaks that cycle. Our composite water ion technology requires zero consumables — no filters, no cartridges, no hidden costs. Just clean air, indefinitely.</p>
+      <div class="why-points">
+        <div class="why-point">Zero filter replacements — ever</div>
+        <div class="why-point">Zero ozone emission — third-party verified</div>
+        <div class="why-point">Zero noise pollution — fanless designs under 25dB</div>
+        <div class="why-point">Zero compromise on coverage — five spaces, one standard</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Comparison ──────────────────────── -->
+<section class="compare-section">
+  <div class="section-header reveal">
+    <span class="eyebrow">The Difference</span>
+    <h2>Why NEZVANS exists</h2>
+  </div>
+  <div class="compare-table reveal">
+    <div class="compare-row header">
+      <div></div><div>HEPA Filters</div><div>Car Ionizers</div><div>NEZVANS</div>
+    </div>
+    <div class="compare-row">
+      <div>Destroys VOCs</div>
+      <div class="compare-cross">Traps only</div>
+      <div class="compare-cross">No</div>
+      <div class="compare-check">·OH Decomposition</div>
+    </div>
+    <div class="compare-row">
+      <div>Sterilizes bacteria</div>
+      <div class="compare-cross">Breeds bacteria</div>
+      <div class="compare-check">Partial</div>
+      <div class="compare-check">Hydroxyl sterilization</div>
+    </div>
+    <div class="compare-row">
+      <div>Consumable cost</div>
+      <div class="compare-cross">$30-80/quarter</div>
+      <div class="compare-cross">Cleaning required</div>
+      <div class="compare-check highlight">$0 forever</div>
+    </div>
+    <div class="compare-row">
+      <div>Ozone risk</div>
+      <div class="compare-check">None</div>
+      <div class="compare-cross">Possible</div>
+      <div class="compare-check highlight">Zero — certified</div>
+    </div>
+    <div class="compare-row">
+      <div>Noise level</div>
+      <div class="compare-cross">30-60dB</div>
+      <div class="compare-check">Silent</div>
+      <div class="compare-check highlight">&lt;25dB across all</div>
+    </div>
+    <div class="compare-row">
+      <div>Multi-space coverage</div>
+      <div class="compare-cross">Single room</div>
+      <div class="compare-cross">Small space only</div>
+      <div class="compare-check highlight">5 spaces, 1 ecosystem</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── App ────────────────────────────── -->
+<section class="app-section" id="app">
+  <div class="section-header reveal">
+    <span class="eyebrow">Intelligence</span>
+    <h2>Your AirScore.<br>Every space, one dashboard.</h2>
+    <p>All NEZVANS devices connect to a single app — track, compare, and optimize the air across every room you inhabit.</p>
+  </div>
+  <div class="app-grid">
+    <div class="app-text-content reveal">
+      <h3>Knowledge is clean air</h3>
+      <p>The NEZVANS app gives you a real-time AirScore for every connected space. See trends. Get alerts. Know exactly when your air needs attention — before you feel it.</p>
+      <div class="app-features">
+        <div class="app-feature"><span class="feat-dot"></span> Real-time AQI per device</div>
+        <div class="app-feature"><span class="feat-dot"></span> 30-day trend reports</div>
+        <div class="app-feature"><span class="feat-dot"></span> Auto on/off geo-fencing</div>
+        <div class="app-feature"><span class="feat-dot"></span> Device-to-device sync</div>
+      </div>
+    </div>
+    <div class="app-phone reveal">
+      <div class="app-screen">
+        <div class="app-logo">NEZVANS</div>
+        <div class="app-score-circle">
+          <span class="app-score">94</span>
+          <span class="app-score-label">AirScore</span>
+        </div>
+        <div class="app-scenes">
+          <div class="app-scene"><span class="scene-name">Drive</span><span class="scene-value">92 AQI</span></div>
+          <div class="app-scene"><span class="scene-name">Desk</span><span class="scene-value">88 AQI</span></div>
+          <div class="app-scene"><span class="scene-name">Sleep</span><span class="scene-value">96 AQI</span></div>
+          <div class="app-scene"><span class="scene-name">Ward</span><span class="scene-value">99 AQI</span></div>
+          <div class="app-scene"><span class="scene-name">Pet</span><span class="scene-value">91 AQI</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ────────────────────────────── -->
+<section class="cta-section" id="cta">
+  <div class="cta-content reveal">
+    <span class="eyebrow" style="color:var(--water)">Join the air care movement</span>
+    <h2>Your air hasn't changed.<br>Your standards have.</h2>
+    <p>Be the first to know when NEZVANS launches. Early subscribers get exclusive Founder's Edition access.</p>
+    <a href="#" class="btn-primary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      Get Early Access
+    </a>
+  </div>
+</section>
+
+<!-- ─── Footer ─────────────────────────── -->
+<footer>
+  <span class="footer-brand">NEZVANS</span>
+  <div class="footer-links">
+    <a href="#technology">Technology</a>
+    <a href="#products">Products</a>
+    <a href="#why">Philosophy</a>
+    <a href="#cta">Contact</a>
+  </div>
+  <span>&copy; 2026 NEZVANS. Air Care, Reimagined by Nature.</span>
+</footer>
+
+<!-- ─── Scripts ────────────────────────── -->
+<script>
+/* ── Hero Canvas: Hydroxyl Particle System ── */
+const canvas = document.getElementById('heroCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let w, h;
+
+function resizeCanvas() {
+  w = canvas.width = canvas.offsetWidth;
+  h = canvas.height = canvas.offsetHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', () => {
+  resizeCanvas();
+  initParticles();
+});
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * w;
+    this.y = Math.random() * h;
+    this.r = Math.random() * 2.5 + 1;
+    this.vx = (Math.random() - 0.5) * 0.4;
+    this.vy = (Math.random() - 0.5) * 0.4 - 0.15;
+    this.opacity = Math.random() * 0.5 + 0.15;
+    this.life = Math.random() * 600 + 400;
+    this.age = 0;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy -= 0.0008;
+    this.vx += (Math.random() - 0.5) * 0.02;
+    this.vy += (Math.random() - 0.5) * 0.02;
+    this.age++;
+    if (this.x < -20) this.x = w + 20;
+    if (this.x > w + 20) this.x = -20;
+    if (this.y < -20) this.y = h + 20;
+    if (this.y > h + 20) this.y = -20;
+    if (this.age > this.life) this.reset();
+  }
+  draw(ctx) {
+    const alpha = this.opacity * (1 - this.age / this.life);
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(74, 124, 79, ${alpha})`;
+    ctx.fill();
+
+    const glow = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.r * 4);
+    glow.addColorStop(0, `rgba(147, 196, 184, ${alpha * 0.6})`);
+    glow.addColorStop(1, 'rgba(147, 196, 184, 0)');
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r * 4, 0, Math.PI * 2);
+    ctx.fillStyle = glow;
+    ctx.fill();
+  }
+}
+
+function initParticles() {
+  const count = Math.floor((w * h) / 16000);
+  particles = Array.from({ length: count }, () => new Particle());
+}
+initParticles();
+window.addEventListener('resize', initParticles);
+
+function drawConnections(ctx, ps) {
+  for (let i = 0; i < ps.length; i++) {
+    for (let j = i + 1; j < ps.length; j++) {
+      const dx = ps[i].x - ps[j].x;
+      const dy = ps[i].y - ps[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 90) {
+        const alpha = (1 - dist / 90) * 0.12;
+        ctx.beginPath();
+        ctx.moveTo(ps[i].x, ps[i].y);
+        ctx.lineTo(ps[j].x, ps[j].y);
+        ctx.strokeStyle = `rgba(74, 124, 79, ${alpha})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, w, h);
+  particles.forEach(p => { p.update(); p.draw(ctx); });
+  drawConnections(ctx, particles);
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* ── Nav Scroll Effect ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ── Scroll Reveal ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
